@@ -169,3 +169,43 @@ body {
   color: var(--primary-blue);
   box-shadow: var(--shadow-sm);
 }
+
+/* Live OpenWeather Widget */
+.weather-widget {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+  border-radius: var(--radius-md);
+  padding: 11px 13px;
+  font-size: 0.8rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.weather-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.weather-stat {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+}
+
+.weather-stat strong {
+  display: block;
+  font-size: 15px;
+}
+
+.weather-stat span {
+  font-size: 11px;
+  opacity: 0.85;
+}
