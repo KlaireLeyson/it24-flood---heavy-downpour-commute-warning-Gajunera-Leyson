@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Flood & Heavy Downpour Commute Warning</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,11 +13,14 @@
   <p class="banner-subtext" id="banner-subtext">Flood & Heavy Downpour Commute Warning</p>
 </header>
 
-<main class="main-wrapper">
-  <section class="status-bar-card">
-    <div class="status-top-row">
-      <div id="live-weather-bar" class="weather-status-text">🌦️ Loading live Open-Meteo rainfall conditions...</div>
-      <button type="button" id="locate-btn" class="btn-locate">📍 Locate My Current Barangay / GPS</button>
-    </div>
-    <div id="hourly-rain-bar" class="hourly-forecast-strip"></div>
-  </section>
+<main>
+  <div class="map-wrapper">
+    <div id="map"></div>
+  </div>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
+unpkg.com
