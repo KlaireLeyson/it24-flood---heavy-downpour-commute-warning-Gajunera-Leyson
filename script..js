@@ -293,6 +293,27 @@ floodZones.forEach((z) => {
     html: <div style="background:${color};color:#fff;width:26px;height:26px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 2px 5px rgba(0,0,0,.4)">!</div>
   });
   L.marker(z.coords, { icon }).addTo(map)
-    .bindPopup(<b>${zoneBadge(z)}</b><br>${z.name}<br><b>Depth:</b> ${depthText(z)}<br><b>Tip:</b> ${z.advice}<br><small>Updated ${z.updated}</small>)
-    .on("click", () => { showSummaryCard(z); updateWeather(z.coords[0], z.coords[1], shortName(z)); });
+    function showSummaryCard(z) {
+  const card = $("incident-card");
+  card.classList.remove("empty", "orange");
+  if (!isHigh(z)) card.classList.add("orange");
+  card.innerHTML = `
+    <h4>${zoneBadge(z)} — ${z.name}</h4>
+    <p><strong>Status:</strong> ${z.status}</p>
+    <p><strong>How Deep:</strong> ${depthText(z)}</p>
+    <p><strong>What to Do:</strong> ${z.advice}</p>
+    <p><strong>Distance:</strong> ${kmFromUser(z)} km from you</p>
+    ${z.detour
+      ? `<button class="text-btn" style="margin-top:6px;background:#16a34a;color:#fff" onclick="previewDetour('${z.id}')">🟢 Show Local Bypass on Map</button>`
+      : `<p style="color:#b91c1c;font-weight:700;margin-top:4px">⛔ No detour available here.</p>`}`;
+}
+
+window.focusZone = (id) => {
+  const z = floodZones.find((f) => f.id === id);
+  if (z) {
+    map.flyTo(z.coords, 14);
+    showSummaryCard(z);
+  }
+};
 });
+

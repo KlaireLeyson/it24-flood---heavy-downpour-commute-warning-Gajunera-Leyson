@@ -250,3 +250,72 @@ body {
   display: flex;
   gap: 6px;
 }
+
+/* ===== Flood incident card ===== */
+.incident-card {
+  padding: 10px;
+  border-radius: 8px;
+  border-left: 5px solid #d93025;
+  background: #fff4f4;
+  font-size: 13px;
+}
+
+.incident-card.orange {
+  border-color: #f29900;
+  background: #fff8e8;
+}
+
+.incident-card.empty {
+  border-color: #c3ccd8;
+  background: #f3f5f8;
+}
+
+.incident-card h4 {
+  margin-bottom: 4px;
+}
+
+/* ===== Map legend ===== */
+.map-legend {
+  position: absolute;
+  bottom: 26px;
+  right: 14px;
+  background: var(--surface-white);
+  backdrop-filter: blur(8px);
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  font-size: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.legend-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.dot.gps { background: #1d6fe8; }
+.dot.red { background: #d93025; }
+.dot.orange { background: #f29900; }
+
+.line {
+  display: inline-block;
+  width: 18px;
+  height: 4px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.line.blue { background: #1d6fe8; }
+.line.green { background: #1a9e4b; }
+
