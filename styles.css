@@ -34,6 +34,14 @@ body {
   padding: 12px 18px;
 }
 
+.top-banner.warning {
+  background: #b45309;
+}
+
+.top-banner.danger {
+  background: #b91c1c;
+}
+
 .banner-text {
   font-weight: 700;
   font-size: 18px;
@@ -44,6 +52,7 @@ body {
   font-size: 13px;
   opacity: 0.85;
 }
+
 /* ===== Buttons ===== */
 .btn-locate,
 .text-btn,
@@ -60,12 +69,14 @@ body {
 .text-btn {
   background: #e6edf5;
   color: #0b3d6b;
+  font-weight: 600;
 }
 
 .sim-btn {
   width: 100%;
   margin-top: 6px;
   background: #1a7f37;
+  font-weight: 600;
 }
 
 /* ===== Map + side bar layout ===== */
@@ -109,6 +120,7 @@ body {
 .floating-side-bar::-webkit-scrollbar {
   width: 6px;
 }
+
 .floating-side-bar::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 999px;
@@ -143,7 +155,7 @@ body {
   border-radius: 999px;
 }
 
-/* POV Toggle Switch */
+/* ===== POV Toggle Switch ===== */
 .pov-toggle {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -170,7 +182,7 @@ body {
   box-shadow: var(--shadow-sm);
 }
 
-/* Live OpenWeather Widget */
+/* ===== Live OpenWeather Widget ===== */
 .weather-widget {
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
   color: #f8fafc;
@@ -185,6 +197,18 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 6px;
+}
+
+.weather-label {
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.4px;
+  color: #93c5fd;
+}
+
+.weather-loc {
+  font-size: 0.74rem;
+  color: #cbd5e1;
 }
 
 .weather-grid {
@@ -209,6 +233,127 @@ body {
   font-size: 11px;
   opacity: 0.85;
 }
+
+.weather-error {
+  font-size: 12px;
+  color: #e2e8f0;
+  line-height: 1.4;
+}
+
+.loader-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== Search bar + button ===== */
+.search-form {
+  display: flex;
+  gap: 6px;
+}
+
+#destination-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  color: #1e293b;
+  font-size: 13.5px;
+}
+
+#destination-input:focus {
+  outline: 3px solid #bfd3ff;
+  border-color: #1d4ed8;
+}
+
+#destination-input.invalid {
+  border-color: #dc2626;
+}
+
+#btn-search {
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #0b3d6b;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#btn-search:hover {
+  background: #0a2f54;
+}
+
+.input-error {
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.suggestion {
+  text-align: left;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #f1f5f9;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.suggestion small {
+  display: block;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.suggestion:hover {
+  background: #e2e8f0;
+}
+
+/* ===== Destination chips ===== */
+.preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 7px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #fff;
+  color: #1e293b;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: #1d4ed8;
+}
+
 /* ===== GPS card ===== */
 .gps-card {
   background: #f3f7fb;
@@ -251,6 +396,58 @@ body {
   gap: 6px;
 }
 
+/* ===== Commuter Transit Panel ===== */
+.box-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 4px 0;
+}
+
+select {
+  width: 100%;
+  padding: 7px;
+  border-radius: 6px;
+  border: 1px solid #c3ccd8;
+  font-size: 13px;
+  background: #fff;
+}
+
+.transit-list {
+  margin-top: 8px;
+}
+
+.transit-item {
+  padding: 8px;
+  border: 1px solid #d6dde7;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.transit-item:hover {
+  background: #eef4fb;
+}
+
+/* ===== Route summary ===== */
+.route-summary {
+  font-size: 13px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #eef4fb;
+  line-height: 1.45;
+}
+
+.route-summary.warn {
+  background: #ffe3e3;
+}
+
+.route-summary.ok {
+  background: #e0f5e6;
+}
+
 /* ===== Flood incident card ===== */
 .incident-card {
   padding: 10px;
@@ -258,6 +455,7 @@ body {
   border-left: 5px solid #d93025;
   background: #fff4f4;
   font-size: 13px;
+  line-height: 1.45;
 }
 
 .incident-card.orange {
@@ -304,9 +502,17 @@ body {
   margin-right: 5px;
 }
 
-.dot.gps { background: #1d6fe8; }
-.dot.red { background: #d93025; }
-.dot.orange { background: #f29900; }
+.dot.gps {
+  background: #1d6fe8;
+}
+
+.dot.red {
+  background: #d93025;
+}
+
+.dot.orange {
+  background: #f29900;
+}
 
 .line {
   display: inline-block;
@@ -316,6 +522,32 @@ body {
   vertical-align: middle;
 }
 
-.line.blue { background: #1d6fe8; }
-.line.green { background: #1a9e4b; }
+.line.blue {
+  background: #1d6fe8;
+}
 
+.line.green {
+  background: #1a9e4b;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 850px) {
+  .map-wrapper {
+    height: auto;
+  }
+
+  #map {
+    height: 420px;
+  }
+
+  .floating-side-bar {
+    position: static;
+    width: 100%;
+    max-height: none;
+  }
+
+  .map-legend {
+    position: static;
+    margin: 10px 16px 16px;
+  }
+}

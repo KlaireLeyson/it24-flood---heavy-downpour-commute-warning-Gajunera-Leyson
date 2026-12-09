@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Flood & Heavy Downpour Commute Warning</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
-<link rel="stylesheet" href="styles.css">
-
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top-banner" id="top-banner">
@@ -35,7 +33,6 @@
         </div>
 
         <div class="weather-widget" id="weather-widget">
-
           <div class="weather-header">
             <span class="weather-label">☁️ OPENWEATHER LIVE</span>
             <span id="weather-loc-name" class="weather-loc">Puerto / Sayre Hwy</span>
@@ -44,13 +41,8 @@
             <div class="loader-row"><span class="spinner"></span> Fetching live OpenWeather data...</div>
           </div>
         </div>
-        <div class="gps-card">
-          <div class="gps-header">
-            <span class="gps-dot pulse" id="gps-indicator"></span>
-            <strong id="gps-title">Detecting current location...</strong>
-          </div>
 
-          <form id="route-form" class="search-form" novalidate>
+        <form id="route-form" class="search-form" novalidate>
           <input
             type="text"
             id="destination-input"
@@ -68,13 +60,34 @@
           <button type="button" class="chip" data-dest="Macabalan Port, CDO" data-lat="8.5015" data-lon="124.6610">Macabalan (No Safe Route)</button>
           <button type="button" class="chip" data-dest="Iligan City Center" data-lat="8.2280" data-lon="124.2452">Iligan City</button>
         </div>
-        
+
+        <div class="gps-card">
+          <div class="gps-header">
+            <span class="gps-dot pulse" id="gps-indicator"></span>
+            <strong id="gps-title">Detecting current location...</strong>
+          </div>
           <p id="gps-address" class="gps-sub">Allow location access or select a Region X hub below.</p>
           <div class="gps-actions">
             <button type="button" id="btn-recenter" class="text-btn">Center on Me</button>
             <button type="button" id="btn-locate" class="text-btn">Refresh GPS</button>
           </div>
         </div>
+
+        <div id="commuter-panel" class="hidden">
+          <label class="box-label" for="corridor-filter">Transit Corridor</label>
+          <select id="corridor-filter" class="corridor-select">
+            <option value="all">All Northern Mindanao Transit Corridors</option>
+            <option value="bukidnon">Malaybalay – Valencia – Maramag – CDO</option>
+            <option value="cdo-city">CDO City Jeepney Loops</option>
+            <option value="iligan">CDO – Opol – Iligan Bus Corridor</option>
+            <option value="misor-east">Tagoloan – Villanueva – Balingasag</option>
+          </select>
+          <div id="transit-list" class="transit-list"></div>
+        </div>
+
+        <button type="button" id="btn-simulate" class="sim-btn hidden">▶ Simulate Driving Along OSRM Route</button>
+        <div id="route-summary" class="route-summary hidden"></div>
+
         <div id="incident-card" class="incident-card empty">
           <p>Click any <strong>!</strong> flood marker on the map to see simple road status, water depth, and what to do next.</p>
         </div>
@@ -90,8 +103,6 @@
       <div><span style="display:inline-block;width:18px;border-top:3px dashed #dc2626;margin-right:5px;vertical-align:middle"></span> Blocked Flooded Route</div>
       <div><span style="display:inline-block;width:18px;border-top:3px dashed #16a34a;margin-right:5px;vertical-align:middle"></span> Safe Alternative Detour</div>
     </div>
-      </div>
-    </aside>
   </div>
 </main>
 
@@ -99,5 +110,3 @@
 <script src="script.js"></script>
 </body>
 </html>
-unpkg.com
-
