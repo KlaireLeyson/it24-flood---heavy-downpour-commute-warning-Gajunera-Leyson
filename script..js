@@ -55,3 +55,38 @@ async function fetchJSON(url, ms = 12000) {
     throw new Error(e.name === "AbortError" ? "Request timed out" : e.message);
   } finally { clearTimeout(timer); }
 }
+/* ================= 3. LIVE WEATHER (OpenWeather) ================= */
+const owURL = (lat, lon) => https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=${OPENWEATHER_API_KEY};
+let weatherLoc = { ...FALLBACK, name: "Puerto Jct, CDO" };
+let currentRain = 0;
+
+async function updateWeather(lat, lon, placeName) {
+  weatherLoc = { lat, lon, name: placeName };
+  const body = $("weather-body"), banner = $("top-banner"), sub = $("banner-subtext");
+  $("weather-loc-name").textContent = placeName;
+  body.innerHTML = <div class="loader-row"><span class="spinner"></span> Loading weather...</div>;
+
+  if (!hasKey()) {
+    body.innerHTML = <div class="weather-error">Using default flood advisories (add OpenWeather API key in <code>script.js</code> for live rain data).</div>;
+    if (sub) sub.textContent = "Northern Mindanao (CDO, Bukidnon & Iligan) Flood & Commute Advisory";
+    return;
+  }
+  try {
+    const d = await fetchJSON(owURL(lat, lon));
+    const w = d.weather[0], rain = d.rain?.["1h"] ?? 0, city = d.name || placeName;
+    const heavy = rain >= HEAVY_RAIN_MM || HEAVY_IDS.includes(w.id);
+    const wet = !heavy && (rain > 0 || (w.id >= 200 && w.id < 600));
+    currentRain = rain;
+
+    $("weather-loc-name").textContent = city;
+    body.innerHTML = `<div class="weather-grid">
+      <div class="weather-stat"><strong>${rain.toFixed(1)} mm/h</strong><span>Rain (1h)</span></div>
+      <div class="weather-stat"><strong>${Math.round(d.main.temp)}°C</strong><span style="text-transform:capitalize">${esc(w.description)}</span></div>
+      <div class="weather-stat"><strong>${d.main.humidity}%</strong><span>Humidity</span></div></div>`;
+    banner.className = heavy ? "top-banner danger" : wet ? "top-banner warning" : "top-banner";
+    if (sub) sub.textContent = ${city}: ${w.description} (${rain.toFixed(1)} mm/h rain).;
+  } catch (err) {
+    body.innerHTML = <div class="weather-error">Weather unavailable: ${esc(err.message)}</div>;
+  }
+}
+api.openweathermap.org

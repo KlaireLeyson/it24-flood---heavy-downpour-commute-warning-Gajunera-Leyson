@@ -209,3 +209,44 @@ body {
   font-size: 11px;
   opacity: 0.85;
 }
+/* ===== GPS card ===== */
+.gps-card {
+  background: #f3f7fb;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.gps-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.gps-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #999;
+}
+
+.gps-dot.pulse {
+  background: #1d6fe8;
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(29, 111, 232, 0.6); }
+  100% { box-shadow: 0 0 0 10px rgba(29, 111, 232, 0); }
+}
+
+.gps-sub {
+  font-size: 12px;
+  margin: 4px 0 8px;
+  color: #556;
+}
+
+.gps-actions {
+  display: flex;
+  gap: 6px;
+}

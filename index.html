@@ -35,12 +35,24 @@
         </div>
 
         <div class="weather-widget" id="weather-widget">
+
           <div class="weather-header">
             <span class="weather-label">☁️ OPENWEATHER LIVE</span>
             <span id="weather-loc-name" class="weather-loc">Puerto / Sayre Hwy</span>
           </div>
           <div id="weather-body" class="weather-body">
             <div class="loader-row"><span class="spinner"></span> Fetching live OpenWeather data...</div>
+          </div>
+        </div>
+        <div class="gps-card">
+          <div class="gps-header">
+            <span class="gps-dot pulse" id="gps-indicator"></span>
+            <strong id="gps-title">Detecting current location...</strong>
+          </div>
+          <p id="gps-address" class="gps-sub">Allow location access or select a Region X hub below.</p>
+          <div class="gps-actions">
+            <button type="button" id="btn-recenter" class="text-btn">Center on Me</button>
+            <button type="button" id="btn-locate" class="text-btn">Refresh GPS</button>
           </div>
         </div>
       </div>
