@@ -49,6 +49,26 @@
             <span class="gps-dot pulse" id="gps-indicator"></span>
             <strong id="gps-title">Detecting current location...</strong>
           </div>
+
+          <form id="route-form" class="search-form" novalidate>
+          <input
+            type="text"
+            id="destination-input"
+            placeholder="Where are you heading? (e.g., Valencia, Malaybalay, Iligan)"
+          />
+          <button type="submit" id="btn-search">Go</button>
+        </form>
+        <p id="input-error" class="input-error hidden"></p>
+
+        <div class="preset-chips">
+          <button type="button" class="chip" data-dest="Limketkai Center, CDO" data-lat="8.4848" data-lon="124.6565">Limketkai (Detour)</button>
+          <button type="button" class="chip" data-dest="Malaybalay City, Bukidnon" data-lat="8.1575" data-lon="125.1278">Malaybalay</button>
+          <button type="button" class="chip" data-dest="Valencia City, Bukidnon" data-lat="7.9028" data-lon="125.0898">Valencia (Detour)</button>
+          <button type="button" class="chip" data-dest="Maramag, Bukidnon" data-lat="7.7631" data-lon="125.0047">Maramag (Detour)</button>
+          <button type="button" class="chip" data-dest="Macabalan Port, CDO" data-lat="8.5015" data-lon="124.6610">Macabalan (No Safe Route)</button>
+          <button type="button" class="chip" data-dest="Iligan City Center" data-lat="8.2280" data-lon="124.2452">Iligan City</button>
+        </div>
+        
           <p id="gps-address" class="gps-sub">Allow location access or select a Region X hub below.</p>
           <div class="gps-actions">
             <button type="button" id="btn-recenter" class="text-btn">Center on Me</button>
