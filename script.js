@@ -36,6 +36,7 @@ const vehicle = () => VEHICLES[$("vehicle-select")?.value] || VEHICLES.car;
 const CARD = "background:#fff;color:#1e293b;padding:10px 12px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.3);font-size:13px;line-height:1.55";
 
 /* ================= 2. MAP, LEGEND & FLOATING ETA CARD ================= */
+/* ================= Uses Open Street Map================= */
 const map = L.map("map", { zoomControl: false }).setView([8.22, 124.78], 9);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
@@ -80,6 +81,7 @@ async function fetchJSON(url, ms = 12000) {
 }
 
 /* ================= 3. LIVE WEATHER (OpenWeather) ================= */
+/* ================= Uses OpenWeather Current Weather) ================= */
 const owURL = (lat, lon) => `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=${OPENWEATHER_API_KEY}`;
 let weatherLoc = { ...FALLBACK, name: "Puerto Jct, CDO" };
 let currentRain = 0;
