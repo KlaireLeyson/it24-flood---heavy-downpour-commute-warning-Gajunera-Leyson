@@ -468,6 +468,7 @@ $("corridor-filter").onchange = (e) => renderTransit(e.target.value);
 
 /* ================= 7. STRICT FLOOD-FREE ROUTING & BROKEN GREEN DETOURS ================= */
 /* =================Uses OSRM Routing engine ================= */
+/* =================Section 7 (Finish Route Drawing) ================= */
 async function getRoutes(points, { alt = false, steps = false } = {}) {
   const q = points.map((p) => `${p[1]},${p[0]}`).join(";");
   const data = await fetchJSON(`https://router.project-osrm.org/route/v1/driving/${q}?overview=full&geometries=geojson&alternatives=${alt}&steps=${steps}`);
@@ -703,6 +704,7 @@ async function planRoute(name, lat, lon, silentReroute = false) {
 }
 
 /* ================= 8. SEARCH BAR, CHIPS & MAP CLICK ================= */
+
 const form = $("route-form"), input = $("destination-input"), errBox = $("input-error");
 const showError = (msg) => { input.classList.add("invalid"); errBox.textContent = msg; errBox.classList.remove("hidden"); };
 const clearError = () => { input.classList.remove("invalid"); errBox.classList.add("hidden"); suggestBox.classList.add("hidden"); };
@@ -768,7 +770,7 @@ document.querySelectorAll(".chip").forEach((btn) => {
   };
 });
 
-/* ================= 9. ROUTE SIMULATION ================= */
+/* ================= 9. ROUTE SIMULATION/Driving Simulation ================= */
 $("btn-simulate").onclick = () => {
   if (simTimer) return stopSim();
   if (!simCoords.length) return;
@@ -785,7 +787,7 @@ $("btn-simulate").onclick = () => {
   }, 350);
 };
 
-/* ================= 10. INIT ================= */
+/* ================= 10. INIT,Loads the commuter bus and jeepney list, Finds your GPS location, Refreshes the weather every 10 mins================= */
 renderTransit("all");
 locateMe();
 setInterval(() => updateWeather(weatherLoc.lat, weatherLoc.lon, weatherLoc.name), WEATHER_REFRESH_MS);
