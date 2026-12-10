@@ -117,6 +117,8 @@ async function updateWeather(lat, lon, placeName) {
 }
 
 /* ================= 4. LIVE GPS & CONTINUOUS MAP FOLLOW ================= */
+/* =================Browser Geolocation (navigator.geolocation) is built into the web browser (not Nominatim). It asks the device/browser for your raw GPS or network coordinates (latitude and longitude). ================= */
+/* =================Nominatim Reverse Geocoding (nominatim.openstreetmap.org/reverse) is an external OpenStreetMap web service. ================= */
 let userPos = { ...FALLBACK }, watchId = null, hasFix = false, followUser = true, isProgrammaticMove = false;
 
 const userMarker = L.marker([userPos.lat, userPos.lon], {
@@ -465,6 +467,7 @@ function renderTransit(filter) {
 $("corridor-filter").onchange = (e) => renderTransit(e.target.value);
 
 /* ================= 7. STRICT FLOOD-FREE ROUTING & BROKEN GREEN DETOURS ================= */
+/* =================Uses OSRM Routing engine ================= */
 async function getRoutes(points, { alt = false, steps = false } = {}) {
   const q = points.map((p) => `${p[1]},${p[0]}`).join(";");
   const data = await fetchJSON(`https://router.project-osrm.org/route/v1/driving/${q}?overview=full&geometries=geojson&alternatives=${alt}&steps=${steps}`);
